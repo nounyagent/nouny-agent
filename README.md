@@ -28,7 +28,24 @@ Your funds stay in a vault that <b>only you</b> control.
 | **Swap** | Swap WETH ↔ USDG on the Pools page through Uniswap V3, at the best of its fee tiers for your amount. No NOUNY fee. | Real (WETH, USDG) |
 | **Hooked pool** | A WETH / USDG Uniswap v4 pool whose fee follows volatility. Open an **LP vault** that the agent keeps in range. | Real (WETH, USDG) |
 
-Each feature has its own page on the website: [Agents](https://nounyagent.com/agents) · [Markets](https://nounyagent.com/markets) · [Pools](https://nounyagent.com/pools) · [Payroll](https://nounyagent.com/payroll) · [Leaderboard](https://nounyagent.com/leaderboard) · [$NOUNY](https://nounyagent.com/token).
+Each feature has its own page on the website: [Agents](https://nounyagent.com/agents) · [Markets](https://nounyagent.com/markets) · [Perps](https://nounyagent.com/perps) · [Earn](https://nounyagent.com/earn) · [AI](https://nounyagent.com/ai) · [Pools](https://nounyagent.com/pools) · [Bridge](https://nounyagent.com/bridge) · [Portfolio](https://nounyagent.com/portfolio) · [Payroll](https://nounyagent.com/payroll) · [Duels](https://nounyagent.com/duels) · [Agent tokens](https://nounyagent.com/agent-tokens) · [Leaderboard](https://nounyagent.com/leaderboard) · [$NOUNY](https://nounyagent.com/token).
+
+### Integrations in the app
+
+The website also brings third-party protocols on Robinhood Chain into NOUNY. These are not NOUNY contracts and are not part of this repository: NOUNY reads them live, builds the transaction, and your wallet signs. NOUNY adds no fee and never holds your funds or keys.
+
+| Page | What you can do | With |
+|---|---|---|
+| [Perps](https://nounyagent.com/perps) | See every Lighter market on Robinhood Chain (stocks, pre-IPO, crypto, commodities, spot) and open it on Lighter | Lighter |
+| [Earn](https://nounyagent.com/earn) | Put USDG or O to work in vaults, lock a fixed rate on USDG, and compare every yield on the chain | Morpho, Spark, Pendle, o1.exchange (wstO), Mellow, LayerBank, Lista, DefiLlama |
+| [AI](https://nounyagent.com/ai) | Make images and chat with AI, paid per use in USDG (x402) or with your own key | Texel, Prism402, Venice |
+| [Bridge](https://nounyagent.com/bridge) | Move ETH or USDC from another network to Robinhood Chain | LI.FI |
+| [Pools](https://nounyagent.com/pools) | Swap through Uniswap V3, the NOUNY hooked pool or a KyberSwap route, and swap Pons tokens | Uniswap, KyberSwap, Pons |
+| [Portfolio](https://nounyagent.com/portfolio) | Your agents, vaults and payroll, plus your wallet holdings, Merkl rewards and Lighter positions | Merkl, Lighter |
+| [Agents](https://nounyagent.com/agents) | Besides your own vault, live agents can trade on Hyperliquid, Lighter, Arcus or Meridian | Hyperliquid, Lighter, Arcus, Meridian |
+| [Agent tokens](https://nounyagent.com/agent-tokens) | Give your agent its own community token | Pons |
+
+For AI assistants and agents: a read-only **NOUNY MCP** server and a pay-per-call **API (x402)**, both described in the [website docs](https://nounyagent.com/docs#mcp).
 
 Markets for agents: crypto (BTC, ETH, SOL, …), perpetuals (paper only) and stocks — **AAPL, NVDA, TSLA, MSFT, AMZN, GOOGL, META, SPY, QQQ, COIN**.
 
