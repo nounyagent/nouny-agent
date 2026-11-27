@@ -10,6 +10,7 @@
     "test:fuzz": "cross-env FUZZ_RUNS=2000 hardhat test test/fuzz.test.js",
     "test:fork": "cross-env FORK=1 hardhat test test/fork.test.js test/hook-fork.test.js",
     "check": "hardhat run scripts/check-config.js --network robinhood",
+    "check:integrations": "node scripts/check-integrations.js",
     "verify:deployment": "node scripts/verify-deployment.js"
   },
   "devDependencies": {

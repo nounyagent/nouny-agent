@@ -1,0 +1,48 @@
+{
+  "chainId": 4663,
+  "note": "Third-party contracts and APIs the NOUNY website (nounyagent.com) reads or builds transactions for on Robinhood Chain. None of these are NOUNY contracts. Checked by scripts/check-integrations.js (read-only).",
+  "usdg": {
+    "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+    "symbol": "USDG",
+    "name": "Global Dollar",
+    "decimals": 6
+  },
+  "vaults": [
+    { "id": "spark", "page": "/earn/#spark", "protocol": "Spark", "kind": "erc4626", "address": "0xde770c84fe66e063336b31737cfe9790f18c4087", "symbol": "spUSDG", "asset": "usdg" },
+    { "id": "lista", "page": "/earn/#lista", "protocol": "Lista", "kind": "erc4626", "address": "0xb03518022f7845e901f35ea39c64b0904cd36da8", "symbol": "ListaUSDG", "asset": "usdg" },
+    { "id": "wsto", "page": "/earn/#wsto", "protocol": "o1.exchange", "kind": "erc4626", "address": "0xe92bd1c05e4e308792003c8205127a6fa662b4d4", "symbol": "wstO", "asset": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4", "assetSymbol": "O" }
+  ],
+  "mellow": {
+    "page": "/earn/#mellow",
+    "share": { "address": "0xf04c58853d54f2445989108c29087f1a61c034cb", "symbol": "rUSDG" },
+    "depositQueue": { "address": "0x4cb16151eb97ec29d3fdfc79cce2233500a80389", "asset": "usdg" },
+    "redeemQueue": { "address": "0x873ff30c29450bf4beb3afbbb0372a4b47b4969c", "asset": "usdg" },
+    "oracle": "0x4336739985da716436460f8e644c03120d334521",
+    "riskManager": "0x0c0e28642db782e1de77f5388b1fe82801db76ce"
+  },
+  "layerbank": {
+    "page": "/earn/#layerbank",
+    "pool": "0x433e21dc2bf027910b1635653c2eb630bc7dad43",
+    "dataProvider": "0x7ed03a856d52172f9501ab0176f184bad287e546"
+  },
+  "pendle": {
+    "page": "/earn/#fixed",
+    "pt": { "address": "0x6982e39521a070a3c40782548bfbed6dc8f566ef", "symbol": "PT-USDG-25MAR2027", "decimals": 6 }
+  },
+  "merkl": { "page": "/portfolio/", "distributor": "0x3Ef3D8bA38EBe18DB133cEc108f4D14CE00Dd9Ae" },
+  "x402": {
+    "page": "/ai/",
+    "token": "usdg",
+    "eip712": { "name": "Global Dollar", "version": "1" },
+    "payTo": {
+      "texel": "0x0f9ca8534fe3e2282d3e483861319381219445f0",
+      "prism402": "0x385f647ccf80c78c407c80578ddb7fe60d747d61"
+    },
+    "maxPerRequest": "0.10"
+  },
+  "apis": [
+    { "id": "lighter", "page": "/perps/", "url": "https://api.rh.lighter.xyz/api/v1/orderBookDetails" },
+    { "id": "venice", "page": "/ai/#venice", "url": "https://api.venice.ai/api/v1/models?type=text" },
+    { "id": "prism402", "page": "/ai/#prism", "url": "https://prism402.com/v1/models" }
+  ]
+}

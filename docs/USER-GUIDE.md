@@ -1,6 +1,6 @@
 # NOUNY user guide
 
-App: **https://nounyagent.com** · each feature has its own page: [Agents](https://nounyagent.com/agents), [Markets](https://nounyagent.com/markets), [Pools](https://nounyagent.com/pools), [Payroll](https://nounyagent.com/payroll), [Leaderboard](https://nounyagent.com/leaderboard), [$NOUNY](https://nounyagent.com/token), [Docs](https://nounyagent.com/docs).
+App: **https://nounyagent.com** · each feature has its own page: [Agents](https://nounyagent.com/agents), [Markets](https://nounyagent.com/markets), [Perps](https://nounyagent.com/perps), [Earn](https://nounyagent.com/earn), [AI](https://nounyagent.com/ai), [Pools](https://nounyagent.com/pools), [Bridge](https://nounyagent.com/bridge), [Portfolio](https://nounyagent.com/portfolio), [Payroll](https://nounyagent.com/payroll), [Leaderboard](https://nounyagent.com/leaderboard), [$NOUNY](https://nounyagent.com/token), [Docs](https://nounyagent.com/docs).
 
 1. [Connect your wallet](#1-connect-your-wallet)
 2. [Build a paper agent](#2-build-a-paper-agent)
@@ -13,6 +13,7 @@ App: **https://nounyagent.com** · each feature has its own page: [Agents](https
 9. [Pools: swap and provide liquidity](#9-pools-swap-and-provide-liquidity)
 10. [Fees and limits](#10-fees-and-limits)
 11. [Troubleshooting](#11-troubleshooting)
+12. [Integrations on the website](#12-integrations-on-the-website)
 
 ---
 
@@ -174,3 +175,55 @@ Providing liquidity has risk: when the price moves, the position ends up holding
 | "One swap per block" (hooked pool) | Your address already swapped in the hooked pool in the current block. Try again a second later. |
 | "Price is too far from the oracle" (LP vault) | The pool price differs from Chainlink by more than your limit, so the agent waits. Nothing is moved. |
 | A due salary was not paid | Check the payroll balance; it is paid within the hour after you deposit. |
+
+## 12. Integrations on the website
+
+These pages bring third-party protocols on Robinhood Chain into NOUNY. They are not NOUNY contracts: NOUNY reads them live and builds the transaction, and **your wallet signs** every step. NOUNY adds no fee and never holds your funds or keys. Each card has a "Before you…" box with the risks of that protocol; read it first. The contract addresses are in [`config/integrations.json`](../config/integrations.json).
+
+### Perps (Lighter)
+
+**[Perps](https://nounyagent.com/perps)** lists every Lighter market on Robinhood Chain, read live from Lighter's public API: stocks, pre-IPO companies, crypto, commodities and spot stock tokens.
+
+1. Pick a tab (Stocks, Pre-IPO, Crypto, Commodities, Spot) or type a symbol in the search box.
+2. Sort by name, 24 h change, 24 h volume or open interest.
+3. Click **Trade** to open that market on Lighter. You trade on Lighter with a Lighter account.
+
+With your wallet connected, **[Portfolio](https://nounyagent.com/portfolio)** shows your Lighter positions and account value.
+
+### Earn
+
+**[Earn](https://nounyagent.com/earn)** puts USDG (or O) to work:
+
+| Card | What happens |
+|---|---|
+| Morpho, Lista | Deposit USDG into a curated lending vault; you get vault shares |
+| Spark | Deposit USDG into Spark Savings and receive spUSDG |
+| Mellow | Deposit USDG for rUSDG. Withdrawals are requests in Mellow's queue and are claimed once processed |
+| LayerBank | Supply USDG to the LayerBank lending market |
+| Fixed rate (Pendle) | Buy PT-USDG: each PT redeems for 1 USDG at maturity, so the price today locks a fixed rate |
+| wstO (o1.exchange) | Stake O for wstO |
+| Every yield | All Robinhood Chain yields from DefiLlama, for comparison |
+
+Approvals are for the exact amount. Rates are variable unless the card says fixed.
+
+### AI
+
+**[AI](https://nounyagent.com/ai)** has three tools:
+
+- **Texel**: make an image, paid per image in USDG with x402.
+- **Prism402**: chat with AI models, paid per message in USDG with x402. You see the maximum before you sign, and the actual charge after.
+- **Venice**: chat and make images with your own Venice API key. The key stays in your browser and is sent only to Venice.
+
+For x402, your wallet signs a USDG transfer authorization (EIP-3009) for one request. The site only signs for the receiver listed in `config/integrations.json` and refuses any request above 0.10 USDG.
+
+### Bridge
+
+**[Bridge](https://nounyagent.com/bridge)** moves ETH or USDC from another network to Robinhood Chain, routed by LI.FI. Check the route, the amount you receive, the fees and the estimated time before you sign.
+
+### Check the integrations yourself
+
+```bash
+npm run check:integrations
+```
+
+Read-only, no keys. It checks each contract above on Robinhood Chain and that the Lighter, Venice and Prism402 APIs answer.

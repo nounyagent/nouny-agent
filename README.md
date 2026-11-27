@@ -47,6 +47,8 @@ The website also brings third-party protocols on Robinhood Chain into NOUNY. The
 
 For AI assistants and agents: a read-only **NOUNY MCP** server and a pay-per-call **API (x402)**, both described in the [website docs](https://nounyagent.com/docs#mcp).
 
+The third-party contracts and APIs the website uses are listed in [`config/integrations.json`](config/integrations.json). `npm run check:integrations` checks them on Robinhood Chain (read-only, no keys): every vault's share token and underlying asset, the Mellow queues, the LayerBank USDG reserve, the Pendle PT, the Merkl distributor, the USDG EIP-712 name used for x402 payments, and that the Lighter, Venice and Prism402 APIs answer. Step-by-step use of each page: [user guide, section 12](docs/USER-GUIDE.md#12-integrations-on-the-website).
+
 Markets for agents: crypto (BTC, ETH, SOL, …), perpetuals (paper only) and stocks — **AAPL, NVDA, TSLA, MSFT, AMZN, GOOGL, META, SPY, QQQ, COIN**.
 
 ## Quick start
@@ -148,6 +150,7 @@ npm test             # 77 unit and fuzz tests (AgentVault, Payroll, NounyHook, N
 npm run test:fuzz    # longer AgentVault fuzz run (2,000 random steps)
 npm run test:fork    # against a local copy of Robinhood Chain: real Uniswap V3 pools, the real v4 PoolManager and Chainlink feeds
 npm run check        # re-checks every token, feed and pool in config/robinhood.json on-chain
+npm run check:integrations  # checks the third-party contracts and APIs the website uses (config/integrations.json)
 ```
 
 Requires Node.js 20+. The fork test uses `https://robinhood.drpc.org` by default (`ROBINHOOD_RPC_URL` to override).
@@ -159,8 +162,9 @@ contracts/            AgentVault, AgentVaultFactory, PayrollVault, PayrollFactor
                       NounyHook, NounyLPVault (+ factory), NounySwapRouter (+ test mocks and a local v4 harness)
 test/                 unit, fuzz and fork tests
 config/robinhood.json tokens, Chainlink feeds, pool fee tiers, router
+config/integrations.json third-party contracts and APIs the website uses
 deployments/          deployed addresses on Robinhood Chain (robinhood-hooked.json: hook, pool, LP factory, router)
-scripts/              on-chain config check and deployment verification (read-only)
+scripts/              on-chain config check, integrations check and deployment verification (read-only)
 docs/                 user guide, contract reference, security model
 ```
 
